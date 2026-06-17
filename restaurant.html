@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suara Kitchen — Global Culinary Provisions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcfbf7;
+            color: #1a1a1a;
+            scroll-behavior: smooth;
+        }
+
+        .serif-heading {
+            font-family: 'Instrument Serif', serif;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            line-height: 0.95;
+        }
+
+        .brand-panel {
+            background-color: #e3dad0;
+        }
+
+        .btn-dark {
+            background-color: #262522;
+            color: #fcfbf7;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .btn-dark:hover {
+            background-color: #3d3b37;
+            transform: translateY(-1px);
+        }
+
+        .icon-circle {
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            transition: all 0.2s ease-in-out;
+        }
+        
+        .icon-circle:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+            transform: translateY(-1px);
+        }
+
+        .menu-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -10px rgba(38, 37, 34, 0.1);
+        }
+
+        .glass-modal {
+            background: rgba(26, 25, 22, 0.4);
+            backdrop-filter: blur(8px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.45s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="px-4 sm:px-6 lg:px-16 py-6 max-w-7xl mx-auto">
+
+    <header class="w-full bg-white rounded-full px-6 py-3 shadow-[0_2px_12px_rgba(0,0,0,0.02)] border border-stone-100 flex justify-between items-center mb-12 sticky top-4 z-40">
+        <div class="flex items-center space-x-2">
+            <div class="w-8 h-8 rounded-full bg-[#262522] flex items-center justify-center text-white font-bold text-sm">S</div>
+            <span class="font-semibold text-lg tracking-tight">Suara Kitchen.</span>
+        </div>
+
+        <nav class="hidden md:flex space-x-8 text-sm font-medium text-stone-600">
+            <a href="#hero" class="hover:text-black transition">Home</a>
+            <a href="#menu-section" class="hover:text-black transition">Provisions Menu</a>
+            <a href="#checkout-section" class="hover:text-black transition">Review Order Form</a>
+        </nav>
+
+        <div class="flex items-center space-x-4">
+            <button onclick="scrollToCheckout()" class="bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold px-4 py-2 rounded-full transition flex items-center space-x-1.5">
+                <span>🛒 Cart</span>
+                <span id="cartCountBadge" class="bg-[#262522] text-white rounded-full px-2 py-0.5 text-[10px]">0</span>
+            </button>
+            <a href="mailto:suaraabdulsalam@gmail.com" class="text-stone-600 hover:text-black text-sm font-medium transition hidden lg:inline-block">
+                suaraabdulsalam@gmail.com
+            </a>
+        </div>
+    </header>
+
+    <section id="hero" class="brand-panel rounded-[2.5rem] p-6 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-24">
+        <div class="lg:col-span-5 w-full order-2 lg:order-1">
+            <div class="relative rounded-[2rem] overflow-hidden bg-stone-300 aspect-[4/3] lg:aspect-square shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
+                <img 
+                    src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=800&q=80" 
+                    alt="Plated global culinary signature dish" 
+                    class="w-full h-full object-cover"
+                >
+            </div>
+        </div>
+
+        <div class="lg:col-span-7 order-1 lg:order-2 space-y-6">
+            <h2 class="serif-heading text-5xl sm:text-6xl lg:text-7xl text-[#262522]">
+                Global heritage maps, curated onto honest plates.
+            </h2>
+            <p class="text-stone-800 text-base sm:text-lg max-w-xl font-normal leading-relaxed">
+                Welcome to <strong class="text-black font-medium">Suara Kitchen</strong> — an intentional culinary gateway spanning multi-continental favorites, local classics, high-contrast reduction profiles, and seamless checkout mechanics.
+            </p>
+
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+                <a href="#menu-section" class="btn-dark text-sm font-medium px-6 py-3 rounded-full shadow-md">
+                    Explore Global Menu
+                </a>
+                <button onclick="setOriginFilter('Nigeria')" class="w-11 h-11 rounded-full bg-white icon-circle flex items-center justify-center text-xs font-semibold" title="Nigeria">🇳🇬</button>
+                <button onclick="setOriginFilter('Jamaica')" class="w-11 h-11 rounded-full bg-white icon-circle flex items-center justify-center text-xs font-semibold" title="Jamaica">🇯🇲</button>
+                <button onclick="setOriginFilter('Italy')" class="w-11 h-11 rounded-full bg-white icon-circle flex items-center justify-center text-xs font-semibold" title="Italy">🇮🇹</button>
+                <button onclick="setOriginFilter('Japan')" class="w-11 h-11 rounded-full bg-white icon-circle flex items-center justify-center text-xs font-semibold" title="Japan">🇯🇵</button>
+                <button onclick="setOriginFilter('Mexico')" class="w-11 h-11 rounded-full bg-white icon-circle flex items-center justify-center text-xs font-semibold" title="Mexico">🇲🇽</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu-section" class="scroll-mt-24 mb-24">
+        <div class="mb-12 bg-stone-100/70 rounded-3xl p-6 border border-stone-200/40">
+            <div class="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
+                <div class="flex-1 relative">
+                    <input type="text" id="searchInput" placeholder="Search global provisions, origins, or ingredients..." class="w-full pl-4 pr-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 placeholder-stone-400 text-sm focus:outline-none focus:ring-1 focus:ring-stone-400 transition shadow-sm">
+                </div>
+
+                <div class="grid grid-cols-2 sm:flex gap-3 text-xs">
+                    <select id="originFilter" class="px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-700 font-medium focus:outline-none shadow-sm cursor-pointer">
+                        <option value="all">All Origins</option>
+                        <option value="Nigeria">Nigerian Heritage</option>
+                        <option value="Jamaica">Caribbean Core</option>
+                        <option value="Italy">Italian Classics</option>
+                        <option value="Japan">Japanese Minimalist</option>
+                        <option value="Mexico">Mexican Spice</option>
+                        <option value="USA">American Bistro</option>
+                        <option value="France">French Patisserie</option>
+                    </select>
+
+                    <select id="tagFilter" class="px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-700 font-medium focus:outline-none shadow-sm cursor-pointer">
+                        <option value="all">Dietary Focus</option>
+                        <option value="Signature">Signature</option>
+                        <option value="Vegan">Vegan</option>
+                        <option value="Gluten-Free">Gluten-Free</option>
+                    </select>
+
+                    <select id="sortDropdown" class="px-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-700 font-medium focus:outline-none col-span-2 sm:col-span-1 shadow-sm cursor-pointer">
+                        <option value="default">Default Configuration</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="name-asc">Alphabetical (A-Z)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-between items-baseline mb-8 border-b border-stone-200/60 pb-4">
+            <h3 class="serif-heading text-3xl text-stone-900">Global Provisions Index</h3>
+            <span id="itemCountDisplay" class="text-xs text-stone-400 font-medium tracking-wider">0 of 0 Items Available</span>
+        </div>
+
+        <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            </div>
+        <div id="emptyState" class="hidden text-center py-24 text-stone-400 text-sm border border-dashed border-stone-200 rounded-3xl">
+            No geographic provisions match your search parameters.
+        </div>
+    </section>
+
+    <section id="checkout-section" class="mb-24 scroll-mt-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            
+            <div class="lg:col-span-7 bg-white rounded-[2rem] p-6 sm:p-8 border border-stone-200/60 shadow-sm space-y-6">
+                <h3 class="serif-heading text-3xl text-stone-900 border-b border-stone-100 pb-4">Selected Provisions Ledger</h3>
+                
+                <div id="cartItemsContainer" class="space-y-4 max-h-[400px] overflow-y-auto pr-2">
+                    <div class="text-center py-12 text-stone-400 text-sm">Your order card is currently empty. Add items from the gallery index above to construct a manifest.</div>
+                </div>
+
+                <div class="pt-4 border-t border-stone-100 space-y-2 text-sm">
+                    <div class="flex justify-between text-stone-500">
+                        <span>Cart Subtotal</span>
+                        <span id="subtotalDisplay">$0.00</span>
+                    </div>
+                    <div class="flex justify-between text-stone-500">
+                        <span>Kitchen Service & Logistics Fee</span>
+                        <span id="feesDisplay">$0.00</span>
+                    </div>
+                    <div class="flex justify-between text-stone-900 font-bold text-lg pt-2 border-t border-stone-100">
+                        <span>Total Due</span>
+                        <span id="totalDisplay">$0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 brand-panel rounded-[2rem] p-6 sm:p-8 border border-stone-200/30 shadow-sm">
+                <h3 class="serif-heading text-3xl text-[#262522] mb-3">Order Delivery & Message Form</h3>
+                <p class="text-stone-700 text-xs sm:text-sm mb-6 leading-relaxed">
+                    Review your structural cart components on the left, then fill in your credentials below. Your entire itemized blueprint will be packaged into a clean ledger summary and sent directly to our dispatch desk.
+                </p>
+
+                <form action="https://formspree.io/f/manbgowj" method="POST" id="orderSubmissionForm" class="space-y-4">
+                    <input type="hidden" name="_order_manifest" id="hiddenOrderManifest">
+                    <input type="hidden" name="_calculated_total" id="hiddenCalculatedTotal">
+
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1.5">Full Name</label>
+                        <input type="text" name="customer_name" required placeholder="Sterling Archer" class="w-full px-4 py-3 rounded-xl bg-white/90 border border-stone-300/40 text-stone-800 text-sm focus:outline-none focus:ring-1 focus:ring-stone-500 transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1.5">Email Address</label>
+                        <input type="email" name="customer_email" required placeholder="suaraabdulsalam@gmail.com" class="w-full px-4 py-3 rounded-xl bg-white/90 border border-stone-300/40 text-stone-800 text-sm focus:outline-none focus:ring-1 focus:ring-stone-500 transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1.5">Delivery Address / Table Number</label>
+                        <input type="text" name="delivery_location" required placeholder="Suite 404 / Main Dining Table 12" class="w-full px-4 py-3 rounded-xl bg-white/90 border border-stone-300/40 text-stone-800 text-sm focus:outline-none focus:ring-1 focus:ring-stone-500 transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1.5">Special Preparations / Delivery Instructions</label>
+                        <textarea name="customer_notes" rows="3" placeholder="Extra spice matrix on Jollof, no dairy elements inside pastry scone, leave parcel at front counter desk..." class="w-full px-4 py-3 rounded-xl bg-white/90 border border-stone-300/40 text-stone-800 text-sm focus:outline-none focus:ring-1 focus:ring-stone-500 transition"></textarea>
+                    </div>
+
+                    <button type="submit" id="submitOrderButton" disabled class="w-full bg-[#262522] text-white font-medium py-3.5 px-6 rounded-xl shadow-md text-sm transition disabled:opacity-40 disabled:cursor-not-allowed tracking-wide mt-2">
+                        Place Order & Send Message
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <div id="detailsModal" class="fixed inset-0 glass-modal flex items-center justify-center z-50 hidden p-4">
+        <div class="bg-white rounded-[2rem] max-w-2xl w-full p-6 sm:p-8 max-h-[85vh] overflow-y-auto shadow-2xl relative border border-stone-100">
+            <button id="closeModal" class="absolute top-6 right-6 text-stone-400 hover:text-black transition text-3xl font-light">&times;</button>
+            <div id="modalContent" class="text-stone-800"></div>
+        </div>
+    </div>
+
+    <footer class="py-12 border-t border-stone-200 text-center text-xs text-stone-400 space-y-2">
+        <p>&copy; 2026 Suara Kitchen. Prepared with responsive architectural code guidelines.</p>
+        <p>Inquiries: <a href="mailto:suaraabdulsalam@gmail.com" class="text-stone-500 hover:text-black underline">suaraabdulsalam@gmail.com</a></p>
+    </footer>
+
+    <script>
+        // Multi-Country Global Culinary Provisions Database
+        const menuItems = [
+            {
+                id: 1,
+                name: "Fire-Smoked Jollof Sphere with Flank Ribbon",
+                origin: "Nigeria",
+                tag: "Signature",
+                price: 24.50,
+                image: "https://images.unsplash.com/photo-1541532713592-79a0317b6b77?auto=format&fit=crop&w=600&q=80",
+                summary: "Fire-infused long-grain rice core packed with native plum tomatoes, habanero heat vectors, and tender wood-smoked brisket blocks.",
+                fullDetails: "A masterclass approach to West African high-pot woodfire tradition. Long grain matrices undergo heavy tomato and bone marrow broth absorption profiles, served alongside premium flame-kissed sous vide steak strips.",
+                ingredients: ["Parboiled Rice Base", "Roasted Habanero Pods", "Tomato Reduction Paste", "Wagyu Flank Strips", "Native Seasoning Cubes"]
+            },
+            {
+                id: 2,
+                name: "Authentic Scotch Bonnet Jerk Chicken Leg Quarter",
+                origin: "Jamaica",
+                tag: "Signature",
+                price: 21.00,
+                image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80",
+                summary: "Pimento wood-smoked chicken parts deeply injected with a fire-grade scotch bonnet mash, allspice oil, and wild thyme stems.",
+                fullDetails: "Slow charcoal roasted carib chicken framework. The structural proteins rest inside an organic high-acid scallion marinade compound for 48 hours to secure comprehensive taste saturation across cell structures.",
+                ingredients: ["Free-Range Chicken Cut", "Fresh Allspice Berries", "Scotch Bonnet Mash", "Thyme Leaves", "Dark Cane Sugars"]
+            },
+            {
+                id: 3,
+                name: "Wild Mushroom Tagliatelle with Shaved Truffle Snow",
+                origin: "Italy",
+                tag: "Vegan",
+                price: 19.25,
+                image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80",
+                summary: "Artisan bronze-die extruded egg pasta sheets swirled inside a high-fat cultured butter emulsion and field porcini juice.",
+                fullDetails: "High-hydration durum grain strands engineered to maximize surface sauce stick metrics. Finished with high-grade white truffle oil compounds and hand-shaved Parmigiano-Reggiano flakes.",
+                ingredients: ["Bronze-Die Tagliatelle", "Porcini Fluid Solids", "Cultured Butter Fat", "White Truffle Block", "Aromatic Parsley Ribbons"]
+            },
+            {
+                id: 4,
+                name: "Architectural Crispy Gyoza Pod Modules",
+                origin: "Japan",
+                tag: "Gluten-Free",
+                price: 12.00,
+                image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=600&q=80",
+                summary: "Pan-seared thin rice wrappers filled with crushed fresh ginger root and local garden field greens, crisp starch lace wings attached.",
+                fullDetails: "Delicate gluten-free matrix structures designed to hold steam pockets cleanly. Finished on a heavy cast-iron flat top with a poured water-starch solution to construct the satisfying, wafer-thin golden skirts prized by crunch purists.",
+                ingredients: ["Rice Flour Wraps", "Napa Cabbage Fibers", "Ginger Rhizome Extract", "Tamari Dipping Glaze"]
+            },
+            {
+                id: 5,
+                name: "Birria Beef Tacos with Rich Consommé Dip Stack",
+                origin: "Mexico",
+                tag: "Signature",
+                price: 16.50,
+                image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80",
+                summary: "Thrice-folded nixtamal corn shell units packed with shredded slow-braised short rib meat and melted oaxaca strings.",
+                fullDetails: "Traditional Jalisco recipe format. Beef shanks are stewed across low thermal scales inside a dense broth of dried guajillo and ancho pepper elements, yielding a dipping broth configuration optimized for chip hydration.",
+                ingredients: ["White Corn Masa Shells", "Braised Short Rib Strands", "Oaxaca String Curds", "Guajillo Paste Broth", "Diced Sweet Onions"]
+            },
+            {
+                id: 6,
+                name: "Functional Sweet Scone Patisserie Block",
+                origin: "France",
+                tag: "Gluten-Free",
+                price: 7.00,
+                image: "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=800&q=80",
+                summary: "Crumbly alternative pastry structures sweetened with light coconut sugars and laced with dried elderberry elements.",
+                fullDetails: "An alternative baking project skipping synthetic binders. Uses blended almond meal solids and ground flax gels to form a tender, structured pastry crumb that yields gently to spreads of organic house-churned sweet cream butters.",
+                ingredients: ["Almond Meal Base", "Coconut Nectar Crystals", "Elderberry Solids", "Flaxseed Emulsifier Mix"]
+            }
+        ];
+
+        // Central Reactive Application States
+        let displayedItems = [...menuItems];
+        let shoppingCart = {}; // Format target: { item_id: quantity_integer }
+
+        // Component Target Node Mappings
+        const menuGrid = document.getElementById('menuGrid');
+        const emptyState = document.getElementById('emptyState');
+        const itemCountDisplay = document.getElementById('itemCountDisplay');
+        const cartItemsContainer = document.getElementById('cartItemsContainer');
+        const cartCountBadge = document.getElementById('cartCountBadge');
+        const subtotalDisplay = document.getElementById('subtotalDisplay');
+        const feesDisplay = document.getElementById('feesDisplay');
+        const totalDisplay = document.getElementById('totalDisplay');
+        const submitOrderButton = document.getElementById('submitOrderButton');
+        const detailsModal = document.getElementById('detailsModal');
+        const modalContent = document.getElementById('modalContent');
+
+        document.addEventListener('DOMContentLoaded', () => {
+            evaluateFilters();
+            
+            // Wire Evaluation Interceptors
+            document.getElementById('searchInput').addEventListener('input', evaluateFilters);
+            document.getElementById('originFilter').addEventListener('change', evaluateFilters);
+            document.getElementById('tagFilter').addEventListener('change', evaluateFilters);
+            document.getElementById('sortDropdown').addEventListener('change', evaluateFilters);
+            
+            // Wire Global Closer Anchors
+            document.getElementById('closeModal').addEventListener('click', () => detailsModal.classList.add('hidden'));
+            detailsModal.addEventListener('click', (e) => { if (e.target === detailsModal) detailsModal.classList.add('hidden'); });
+
+            // Attach dynamic data packaging to form prior to submit action processing
+            document.getElementById('orderSubmissionForm').addEventListener('submit', packageFormspreePayload);
+        });
+
+        // Quick Anchor Jump Hook
+        function setOriginFilter(originValue) {
+            document.getElementById('originFilter').value = originValue;
+            evaluateFilters();
+            document.getElementById('menu-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToCheckout() {
+            document.getElementById('checkout-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Multi-Criteria Processing Evaluation Matrix
+        function evaluateFilters() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const chosenOrigin = document.getElementById('originFilter').value;
+            const chosenTag = document.getElementById('tagFilter').value;
+            const chosenSort = document.getElementById('sortDropdown').value;
+
+            displayedItems = menuItems.filter(item => {
+                const textCheck = item.name.toLowerCase().includes(query) || 
+                                  item.summary.toLowerCase().includes(query) || 
+                                  item.origin.toLowerCase().includes(query) ||
+                                  item.ingredients.some(i => i.toLowerCase().includes(query));
+                
+                const originCheck = chosenOrigin === 'all' || item.origin === chosenOrigin;
+                const tagCheck = chosenTag === 'all' || item.tag === chosenTag;
+
+                return textCheck && originCheck && tagCheck;
+            });
+
+            if (chosenSort === 'price-asc') displayedItems.sort((a, b) => a.price - b.price);
+            if (chosenSort === 'price-desc') displayedItems.sort((a, b) => b.price - a.price);
+            if (chosenSort === 'name-asc') displayedItems.sort((a, b) => a.name.localeCompare(b.name));
+
+            renderMenuLayout();
+        }
+
+        // Visual Element Grid Generation Engine
+        function renderMenuLayout() {
+            menuGrid.innerHTML = '';
+            itemCountDisplay.textContent = `${displayedItems.length} of ${menuItems.length} Items Listed`;
+
+            if (displayedItems.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            displayedItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-[1.8rem] overflow-hidden p-4 border border-stone-200/50 shadow-sm menu-card flex flex-col justify-between animate-fade-in";
+                card.innerHTML = `
+                    <div>
+                        <div class="w-full aspect-[16/10] rounded-[1.2rem] overflow-hidden relative bg-stone-100 shadow-inner">
+                            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">
+                            <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-[#262522] text-[10px] font-bold px-2.5 py-1 rounded-md shadow-sm uppercase tracking-wider">
+                                ${item.tag}
+                            </div>
+                            <div class="absolute top-3 right-3 bg-stone-900/80 backdrop-blur-md text-stone-200 text-[10px] px-2.5 py-1 rounded-md tracking-wide">
+                                ${item.origin}
+                            </div>
+                        </div>
+
+                        <div class="pt-4 px-1">
+                            <h4 class="font-semibold text-lg text-stone-900 leading-snug tracking-tight mb-2 hover:text-stone-600 transition cursor-pointer" onclick="openDetailsDrawer(${item.id})">
+                                ${item.name}
+                            </h4>
+                            <p class="text-stone-500 text-xs sm:text-sm line-clamp-2 font-normal leading-relaxed mb-4">
+                                ${item.summary}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 px-1 flex justify-between items-center border-t border-stone-100 mt-2">
+                        <span class="text-base font-bold text-stone-900">$${item.price.toFixed(2)}</span>
+                        
+                        <div class="flex items-center space-x-2">
+                            <button onclick="openDetailsDrawer(${item.id})" class="text-stone-400 hover:text-stone-900 text-xs font-medium px-2.5 py-1 transition" title="Inspect Blueprint Composition">
+                                Specs
+                            </button>
+                            <button onclick="changeCartQuantity(${item.id}, 1)" class="btn-dark text-xs font-semibold px-4 py-2 rounded-full shadow-sm flex items-center space-x-1">
+                                <span>Add</span>
+                                <span class="font-light">+</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                menuGrid.appendChild(card);
+            });
+        }
+
+        // Cart State Calculation Ledger Manager
+        function changeCartQuantity(id, delta) {
+            if (!shoppingCart[id]) shoppingCart[id] = 0;
+            shoppingCart[id] += delta;
+            
+            if (shoppingCart[id] <= 0) {
+                delete shoppingCart[id];
+            }
+            syncCartInterface();
+        }
+
+        function syncCartInterface() {
+            cartItemsContainer.innerHTML = '';
+            let totalItemCount = 0;
+            let cartSubtotal = 0;
+
+            const cartKeys = Object.keys(shoppingCart);
+
+            if (cartKeys.length === 0) {
+                cartItemsContainer.innerHTML = `<div class="text-center py-12 text-stone-400 text-sm animate-fade-in">Your order card is currently empty. Add items from the gallery index above to construct a manifest.</div>`;
+                cartCountBadge.textContent = '0';
+                subtotalDisplay.textContent = "$0.00";
+                feesDisplay.textContent = "$0.00";
+                totalDisplay.textContent = "$0.00";
+                submitOrderButton.disabled = true;
+                return;
+            }
+
+            submitOrderButton.disabled = false;
+
+            cartKeys.forEach(keyId => {
+                const id = parseInt(keyId);
+                const originalItem = menuItems.find(item => item.id === id);
+                if (!originalItem) return;
+
+                const qty = shoppingCart[id];
+                totalItemCount += qty;
+                const incrementalPrice = originalItem.price * qty;
+                cartSubtotal += incrementalPrice;
+
+                const row = document.createElement('div');
+                row.className = "flex items-center justify-between border-b border-stone-100 pb-3 animate-fade-in text-sm";
+                row.innerHTML = `
+                    <div class="flex-1 pr-4">
+                        <h5 class="font-medium text-stone-900 line-clamp-1">${originalItem.name}</h5>
+                        <div class="flex items-center text-xs text-stone-400 space-x-1.5 mt-0.5">
+                            <span>${originalItem.origin}</span>
+                            <span>•</span>
+                            <span>$${originalItem.price.toFixed(2)} each</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center bg-stone-100 rounded-lg overflow-hidden border border-stone-200/40 text-xs font-semibold">
+                            <button onclick="changeCartQuantity(${id}, -1)" class="px-2.5 py-1.5 hover:bg-stone-200 text-stone-600 transition">-</button>
+                            <span class="px-3 py-1.5 bg-white border-x border-stone-200/40 text-stone-900">${qty}</span>
+                            <button onclick="changeCartQuantity(${id}, 1)" class="px-2.5 py-1.5 hover:bg-stone-200 text-stone-600 transition">+</button>
+                        </div>
+                        <span class="font-semibold text-stone-900 w-16 text-right">$${incrementalPrice.toFixed(2)}</span>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(row);
+            });
+
+            // Calculate values
+            const logisticsFee = cartSubtotal > 0 ? 4.99 : 0;
+            const comprehensiveTotal = cartSubtotal + logisticsFee;
+
+            cartCountBadge.textContent = totalItemCount;
+            subtotalDisplay.textContent = `$${cartSubtotal.toFixed(2)}`;
+            feesDisplay.textContent = `$${logisticsFee.toFixed(2)}`;
+            totalDisplay.textContent = `$${comprehensiveTotal.toFixed(2)}`;
+        }
+
+        // Formspree Itemized Object Stream Compactor Pipeline
+        function packageFormspreePayload(e) {
+            let manifestString = "";
+            let overallSubtotal = 0;
+
+            Object.keys(shoppingCart).forEach(keyId => {
+                const id = parseInt(keyId);
+                const target = menuItems.find(item => item.id === id);
+                if (target) {
+                    const count = shoppingCart[id];
+                    const cost = target.price * count;
+                    overallSubtotal += cost;
+                    manifestString += `• [${target.origin}] ${target.name} (x${count}) - $${cost.toFixed(2)}\n`;
+                }
+            });
+
+            const finalTotalValue = overallSubtotal + 4.99;
+            
+            // Populate structural payload nodes for immediate submission validation processing
+            document.getElementById('hiddenOrderManifest').value = manifestString;
+            document.getElementById('hiddenCalculatedTotal').value = `$${finalTotalValue.toFixed(2)}`;
+        }
+
+        // Expanded Component Drawer Populator
+        function openDetailsDrawer(id) {
+            const targetItem = menuItems.find(i => i.id === id);
+            if (!targetItem) return;
+
+            modalContent.innerHTML = `
+                <div class="space-y-6">
+                    <div class="w-full h-48 sm:h-64 rounded-2xl overflow-hidden bg-stone-100 shadow-inner">
+                        <img src="${targetItem.image}" alt="${targetItem.name}" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-[10px] font-bold tracking-widest text-stone-500 uppercase">${targetItem.origin} Culinary Tradition</span>
+                            <span class="w-1 h-1 rounded-full bg-stone-300"></span>
+                            <span class="text-[10px] text-stone-400 font-medium">${targetItem.tag} Block</span>
+                        </div>
+                        <h4 class="serif-heading text-2xl sm:text-3xl text-stone-900 mb-4">${targetItem.name}</h4>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-6 font-normal">${targetItem.fullDetails}</p>
+                        
+                        <h5 class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-3">Ingredient Specifications Blend</h5>
+                        <div class="flex flex-wrap gap-2">
+                            ${targetItem.ingredients.map(ing => `
+                                <span class="bg-stone-100 border border-stone-200/60 text-stone-800 text-xs px-3 py-1.5 rounded-lg font-medium">${ing}</span>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-stone-100 flex items-center justify-between">
+                        <button onclick="changeCartQuantity(${targetItem.id}, 1); detailsModal.classList.add('hidden');" class="btn-dark text-xs font-semibold px-5 py-2.5 rounded-xl shadow-md">
+                            Add Selection to Cart Listing
+                        </button>
+                        <span class="text-2xl font-bold text-stone-900">$${targetItem.price.toFixed(2)}</span>
+                    </div>
+                </div>
+            `;
+            detailsModal.classList.remove('hidden');
+        }
+
+        window.openDetailsDrawer = openDetailsDrawer;
+        window.changeCartQuantity = changeCartQuantity;
+        window.setOriginFilter = setOriginFilter;
+        window.scrollToCheckout = scrollToCheckout;
+    </script>
+</body>
+</html>
